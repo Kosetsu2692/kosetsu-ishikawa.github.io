@@ -1,0 +1,233 @@
+---
+---
+{% assign lang = page.lang %}
+{% assign section = page.section %}
+{% assign profile = site.data.profile %}
+{% assign person = profile[lang] %}
+{% assign menu = site.data.navigation %}
+{% assign label = menu[section][lang] %}
+{% assign root = '/' %}
+{% if lang == 'ja' %}{% assign root = '/ja/' %}{% endif %}
+{% assign route = page.url | remove_first: root %}
+{% assign en = route | prepend: '/' %}
+{% assign ja = route | prepend: '/ja/' %}
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ label }}
+      ·
+      {{ person.name }}
+    </title>
+    <meta name="description" content="{{ label }} · {{ person.name }} · {{ person.university }} · {{ person.lab }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en | absolute_url }}">
+    <link rel="alternate" hreflang="ja" href="{{ ja | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ en | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/research.css' | relative_url }}">
+    <script src="{{ '/assets/site.js' | relative_url }}"></script>
+    {% if section == 'research' or page.math -%}
+      {%- al_math_styles -%}
+      {%- al_math_scripts -%}
+    {%- endif %}
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="{{ root | relative_url }}">{{ person.name }}</a>
+        <nav id="pages">
+          {% for item in menu %}
+            {% assign target = root %}
+            {% unless item[0] == 'home' %}{% assign target = root | append: item[0] | append: '/' %}{% endunless %}
+            <a
+              href="{{ target | relative_url }}"
+              {% if section == item[0] %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- item[1][lang] -}}
+            </a>
+          {% endfor %}
+        </nav>
+        <div class="tools">
+          <a lang="en" href="{{ en | relative_url }}">EN</a> / <a lang="ja" href="{{ ja | relative_url }}">JA</a>
+          <button id="theme" aria-label="{% if lang == 'ja' %}ダークモード{% else %}Dark mode{% endif %}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+            </svg>
+          </button>
+          <button id="toggle" aria-label="{% if lang == 'ja' %}メニュー{% else %}Menu{% endif %}" aria-expanded="false" aria-controls="pages">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M2 5h20M2 12h20M2 19h20"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap {{ section }}">
+      {% if section == 'home' or section == 'contact' %}
+        <div class="intro">
+          <div>
+            <p class="eyebrow">{{ person.position }} · {{ person.lab }}</p>
+            {% if section == 'contact' %}
+              <h1>{{ label }}</h1>
+              <h2>{{ person.name }}</h2>
+            {% else %}
+              <h1>{{ person.name }}</h1>
+            {% endif %}
+            <p class="affiliation">
+              {{ person.university -}}
+              <br>
+              <span>{{ person.department }}</span>
+            </p>
+            {% if section == 'home' %}{{ content }}{% endif %}
+            <div class="links">
+              {% if section == 'home' -%}
+                <a href="{{ root | append: 'contact/' | relative_url }}">{{ menu.contact[lang] }} →</a>
+              {%- endif %}
+              {% if profile.email -%}
+                <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+              {%- endif %}
+              {% for link in profile.links -%}
+                {%- if link[1] != blank -%}
+                  <a href="{{ link[1] | escape }}">{{ link[0] }} ↗</a>
+                {%- endif -%}
+              {%- endfor %}
+            </div>
+          </div>
+          {% if profile.photo %}<img class="portrait" src="{{ profile.photo | relative_url }}" alt="{{ person.name }}">{% endif %}
+        </div>
+      {% else %}
+        <h1>{{ label }}</h1>
+        {{ content }}
+      {% endif %}
+      {% if section == 'home' %}
+        <section class="feature">
+          <div>
+            <h2>
+              {% if lang == 'ja' -%}
+                知能化ソフトシステムのための物理モデリングと制御
+              {%- else -%}
+                Physics-Based Modeling and Control for Intelligent Soft Systems
+              {%- endif %}
+            </h2>
+            <a href="{{ root | append: 'research/' | relative_url }}">{{ menu.research[lang] }} →</a>
+          </div>
+          <img
+            src="{{ '/assets/bending.svg' | relative_url }}"
+            alt="{% if lang == 'ja' %}柔軟な帯の曲げ変形を表す模式図{% else %}Conceptual mesh of a bending soft strip{% endif %}"
+          >
+        </section>
+        <section>
+          <h2>
+            {% if lang == 'ja' %}主な研究分野{% else %}Research Areas{% endif %}
+          </h2>
+          <ul class="topics">
+            {% for topic in site.data.topics %}
+              <li>{{ topic[lang] }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section>
+          <h2>
+            {% if lang == 'ja' %}主要業績{% else %}Selected Publications{% endif %}
+          </h2>
+          {% capture selected %}{% bibliography --query @*[selected=true] %}{% endcapture %}
+          {% if selected contains '<li' -%}
+            {{- selected -}}
+          {%- else %}
+            <p>
+              {% if lang == 'ja' %}現在、主要業績の掲載はありません。{% else %}No selected publications listed yet.{% endif %}
+            </p>
+          {% endif %}
+          <a href="{{ root | append: 'publications/' | relative_url }}">{{ menu.publications[lang] }} →</a>
+        </section>
+      {% endif %}
+      {% if section == 'publications' %}
+        {% for group in site.data.categories %}
+          <section>
+            <h2>{{ group[lang] }}</h2>
+            {% capture publications %}{% bibliography --query {{ group.query }} %}{% endcapture %}
+            {% if publications contains '<li' -%}
+              {{- publications -}}
+            {%- else %}
+              <p>
+                {% if lang == 'ja' %}現在、掲載情報はありません。{% else %}No entries listed yet.{% endif %}
+              </p>
+            {% endif %}
+          </section>
+        {% endfor %}
+      {% endif %}
+      {% if section == 'news' or section == 'home' %}
+        <section>
+          {% if section == 'home' %}
+            <h2>
+              {% if lang == 'ja' %}最近のお知らせ{% else %}Recent News{% endif %}
+            </h2>
+          {% endif %}
+          {% assign updates = site.news | sort: 'date' | reverse %}
+          {% for update in updates %}
+            <article>
+              <time>{{ update.date | date: '%Y-%m-%d' }}</time>{{ update[lang] | markdownify }}
+            </article>
+            {% if section == 'home' and forloop.index == 3 %}{% break %}{% endif %}
+          {% else %}
+            <p>
+              {% if lang == 'ja' %}現在、お知らせはありません。{% else %}No announcements yet.{% endif %}
+            </p>
+          {% endfor %}
+          {% if section == 'home' -%}
+            <a href="{{ root | append: 'news/' | relative_url }}">{{ menu.news[lang] }} →</a>
+          {%- endif %}
+        </section>
+      {% endif %}
+      {% if section == 'projects' or section == 'resources' %}
+        <div class="cards">
+          {% for item in site[section] %}
+            <article>
+              {% if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item[lang].alt | escape }}">{% endif %}
+              <h2>{{ item[lang].title }}</h2>
+              {{ item[lang].description | markdownify }}
+              {% if item.link -%}
+                <a href="{{ item.link | relative_url }}">
+                  {%- if lang == 'ja' %}詳細{% else %}Details{% endif %} →</a
+                >
+              {%- endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if section == 'cv' %}
+        <h2>{{ person.name }}</h2>
+        <p>
+          {{ person.position }} · {{ person.lab -}}
+          <br>
+          <span>{{ person.department }}</span> · {{ person.university }}
+        </p>
+        {% if profile.cv_pdf -%}
+          <a href="{{ profile.cv_pdf | relative_url }}">CV (PDF)</a>
+        {%- endif %}
+        {% for group in site.data.cv -%}
+          {%- if group.entries.size > 0 %}
+            <section>
+              <h2>{{ group[lang] }}</h2>
+              {% for row in group.entries %}
+                <article>
+                  <time>{{ row.period }}</time>{{ row[lang] | markdownify }}
+                </article>
+              {% endfor %}
+            </section>
+          {% endif -%}
+        {%- endfor %}
+      {% endif %}
+    </main>
+    <footer>
+      <div class="wrap">
+        © {{ site.time | date: '%Y' }}
+        {{ person.name }} · {{ person.university }}
+      </div>
+    </footer>
+  </body>
+</html>

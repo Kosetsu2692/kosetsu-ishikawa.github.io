@@ -1,0 +1,12 @@
+- en: Journal Articles
+  ja: 学術論文
+  query: "@article"
+- en: International Conference Proceedings
+  ja: 国際会議録
+  query: "@inproceedings"
+- en: Domestic Conferences
+  ja: 国内学会
+  query: "@conference"
+- en: Other Publications
+  ja: その他の業績
+  query: "@misc @book @inbook @incollection @techreport @phdthesis @mastersthesis @manual @proceedings @booklet @dataset @software"
