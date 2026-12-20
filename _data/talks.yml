@@ -1,0 +1,93 @@
+- title: IPMCセンサの物理モデルの厳密な伝達関数の導出（電流を出力とする場合）
+  authors:
+    - 石川耕雪
+    - 安積欣志
+    - 朱子才
+    - 比留田稔樹
+    - 高木賢太郎
+  venue: Dynamics and Design Conference 2026（D&D2026）
+  date: "2026-09-02"
+  kind: oral_presentation
+- title: A nondimensional parameter for measurement-oriented physical modeling of voltage relaxation behavior of flexible IPMC sensors
+  authors:
+    - Kosetsu Ishikawa
+    - Kinji Asaka
+    - Zicai Zhu
+    - Toshiki Hiruta
+    - Kentaro Takagi
+  venue: 9th IEEE International Conference on Soft Robotics Robosoft 2026 (Extended Abstract)
+  date: "2026-04-10"
+  kind: poster_presentation
+- title: IPMCセンサ物理モデルの解析解と電圧の緩和特性を特徴づける無次元パラメータ
+  authors:
+    - 石川耕雪
+    - 安積欣志
+    - 朱子才
+    - 比留田稔樹
+    - 高木賢太郎
+  venue: 第26回計測自動制御学会システムインテグレーション部門講演会
+  date: 2025-12
+  kind: oral_presentation
+- title: IPMCセンサ物理モデルの厳密な伝達関数の数値的な近似に関する研究
+  authors:
+    - 石川耕雪
+    - 安積欣志
+    - Zicai Zhu
+    - 比留田稔樹
+    - 高木賢太郎
+  venue: IEEE主催2024年度第二回学生研究発表会
+  date: 2024-12
+  kind: oral_presentation
+- title: IPMCセンサ物理モデルの厳密な伝達関数:近似に関する研究
+  authors:
+    - 石川耕雪
+    - 安積欣志
+    - Zicai Zhu
+    - 比留田稔樹
+    - 高木賢太郎
+  venue: SICE中部支部 研究発表＆企業交流会 2024
+  date: 2024-11
+  kind: poster_presentation
+- title: IPMCセンサの物理モデルの厳密な伝達関数から予測される時間応答について(電圧を出力とする場合)
+  authors:
+    - 石川 耕雪
+    - Zicai Zhu
+    - 安積 欣志
+    - 比留田 稔樹
+    - 高木 賢太郎
+  venue: 第24回計測自動制御学会 システムインテグレーション部門講演会
+  date: "2023-12-15"
+  kind: poster_presentation
+- title: Derivation of irrational transfer function based on the multi-physics model of IPMC sensor
+  authors:
+    - 石川 耕雪
+  venue: 大学院教育改革フォーラム2023
+  date: "2023-12-01"
+  kind: public_symposium
+- title: IPMCセンサ電圧の物理モデルの厳密な伝達関数の導出について
+  authors:
+    - 石川 耕雪
+    - Zicai Zhu
+    - 安積 欣志
+    - 比留田 稔樹
+    - 高木 賢太郎
+  venue: 第23回計測自動制御学会 システムインテグレーション部門講演会
+  date: "2022-12-15"
+  kind: poster_presentation
+- title: IPMCセンサ電圧の物理モデルに基づく非有理伝達関数の導出についての一考察
+  authors:
+    - 石川 耕雪
+    - Zicai Zhu
+    - 安積 欣志
+    - 比留田 稔樹
+    - 高木 賢太郎
+  venue: 計測自動制御学会中部支部若手研究発表会2022
+  date: "2022-11-24"
+  kind: poster_presentation
+- title: 気球ゴンドラ姿勢制御実験環境の開発と評価
+  authors:
+    - 石川 耕雪
+    - 中野 壽彦
+  venue: 日本機械学会 九州学生会第50回学生員卒業研究発表講演会
+  date: 2019-03
+  kind: oral_presentation

@@ -87,12 +87,12 @@
               {% if section == 'home' -%}
                 <a href="{{ root | append: 'contact/' | relative_url }}">{{ menu.contact[lang] }} →</a>
               {%- endif %}
-              {% if profile.email -%}
+              {% if profile.email and section == 'contact' -%}
                 <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
               {%- endif %}
               {% for link in profile.links -%}
                 {%- if link[1] != blank -%}
-                  <a href="{{ link[1] | escape }}">{{ link[0] }} ↗</a>
+                  <a href="{{ link[1] | escape }}" rel="noreferrer">{{ link[0] }} ↗</a>
                 {%- endif -%}
               {%- endfor %}
             </div>
@@ -145,6 +145,13 @@
           <a href="{{ root | append: 'publications/' | relative_url }}">{{ menu.publications[lang] }} →</a>
         </section>
       {% endif %}
+      {% if section == 'publications' or section == 'cv' %}
+        {% if profile.links.researchmap %}
+          <a href="{{ profile.links.researchmap | escape }}" rel="noreferrer">
+            {% if lang == 'ja' %}researchmap で研究者情報を見る{% else %}View my profile on researchmap{% endif %} ↗
+          </a>
+        {% endif %}
+      {% endif %}
       {% if section == 'publications' %}
         {% for group in site.data.categories %}
           <section>
@@ -160,6 +167,52 @@
           </section>
         {% endfor %}
       {% endif %}
+      {% if section == 'publications' %}
+        <section class="talks">
+          <h2>
+            {% if lang == 'ja' %}講演・口頭発表等{% else %}Presentations{% endif %}
+          </h2>
+          {% for talk in site.data.talks %}
+            <article>
+              <time>{{ talk.date }}</time> ·
+              {% case talk.kind %}
+                {% when 'poster_presentation' -%}
+                  {%- if lang == 'ja' %}ポスター発表{% else %}Poster{% endif %}
+                {% when 'oral_presentation' -%}
+                  {%- if lang == 'ja' %}口頭発表{% else %}Oral presentation{% endif %}
+                {% else -%}
+                  {%- if lang == 'ja' %}公開シンポジウム{% else %}Public symposium{% endif %}
+              {% endcase %}
+              <h3>{{ talk.title | escape }}</h3>
+              {% for speaker in talk.authors %}
+                {% assign name = speaker | remove: ' ' %}
+                {% if name == '石川耕雪' or name == 'KosetsuIshikawa' -%}
+                  <strong>{{ speaker | escape }}</strong>
+                {%- else -%}
+                  {{- speaker | escape -}}
+                {%- endif -%}
+                {%- unless forloop.last %}, {% endunless %}
+              {% endfor %}
+              <p>
+                <em>{{ talk.venue | escape }}</em>
+              </p>
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
+      {% if section == 'research' %}
+        <section>
+          <h3>
+            {% if lang == 'ja' %}研究キーワード{% else %}Research Keywords{% endif %}
+          </h3>
+          <p>
+            {% for keyword in site.data.keywords -%}
+              {{- keyword[lang] -}}
+              {%- unless forloop.last %} · {% endunless -%}
+            {%- endfor %}
+          </p>
+        </section>
+      {% endif %}
       {% if section == 'news' or section == 'home' %}
         <section>
           {% if section == 'home' %}
@@ -170,7 +223,12 @@
           {% assign updates = site.news | sort: 'date' | reverse %}
           {% for update in updates %}
             <article>
-              <time>{{ update.date | date: '%Y-%m-%d' }}</time>{{ update[lang] | markdownify }}
+              {% assign format = '%Y-%m-%d' %}
+              {% if update.precision == 'month' %}
+                {% assign format = '%B %Y' %}
+                {% if lang == 'ja' %}{% assign format = '%Y年%-m月' %}{% endif %}
+              {% endif %}
+              <time>{{ update.date | date: format }}</time>{{ update[lang] | markdownify }}
             </article>
             {% if section == 'home' and forloop.index == 3 %}{% break %}{% endif %}
           {% else %}
@@ -200,22 +258,40 @@
         </div>
       {% endif %}
       {% if section == 'cv' %}
-        <h2>{{ person.name }}</h2>
-        <p>
-          {{ person.position }} · {{ person.lab -}}
-          <br>
-          <span>{{ person.department }}</span> · {{ person.university }}
-        </p>
+        <div class="intro">
+          <div>
+            <h2>{{ person.name }}</h2>
+            <p>
+              {{ person.position }} · {{ person.lab -}}
+              <br>
+              <span>{{ person.department }}</span> · {{ person.university }}
+            </p>
+          </div>
+          {% if profile.photo %}<img class="portrait" src="{{ profile.photo | relative_url }}" alt="{{ person.name }}">{% endif %}
+        </div>
         {% if profile.cv_pdf -%}
           <a href="{{ profile.cv_pdf | relative_url }}">CV (PDF)</a>
         {%- endif %}
+        <section>
+          <h2>
+            {% if lang == 'ja' %}研究分野{% else %}Research Fields{% endif %}
+          </h2>
+          <ul class="topics">
+            {% for field in site.data.fields %}
+              <li>{{ field[lang] }}</li>
+            {% endfor %}
+          </ul>
+        </section>
         {% for group in site.data.cv -%}
           {%- if group.entries.size > 0 %}
             <section>
               <h2>{{ group[lang] }}</h2>
               {% for row in group.entries %}
                 <article>
-                  <time>{{ row.period }}</time>{{ row[lang] | markdownify }}
+                  {% if row.period -%}
+                    <time>{{ row.period[lang] | default: row.period }}</time>
+                  {%- endif -%}
+                  {{- row[lang] | markdownify }}
                 </article>
               {% endfor %}
             </section>

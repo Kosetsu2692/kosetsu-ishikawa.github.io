@@ -71,3 +71,7 @@ node test/research-site.js http://127.0.0.1:4000/kosetsu-ishikawa.github.io/
 `_presentation/researcher.liquid` が共通レイアウト、`_presentation/publication.liquid` が Jekyll Scholar 用の文献表示です。
 `assets/research.css` と `assets/site.js` が表示と操作を担当します。
 `.github/workflows/deploy.yml` は PR でビルドを検証し、対象ファイルが main に反映されたときに `_site` を gh-pages へデプロイします。
+
+### researchmap 由来の情報
+
+講演は論文と別に `_data/talks.yml` に新しい順で登録します。演題と会議名は原文を維持し、日付は提供された精度で記録します。研究分野は `_data/fields.yml`、キーワードは `_data/keywords.yml`、研究課題は `_projects/` にあります。CV の期間は `period` 内で `en` と `ja` を指定できます。月だけ判明しているニュースでは並べ替え用に日付を月初とし、`precision: month` で月まで表示します。公開用メールは連絡先ページだけに表示します。元の CSV はリポジトリに入れません。

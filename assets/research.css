@@ -165,6 +165,7 @@ p + p {
   max-width: 1000px;
 }
 .intro > div {
+  min-width: 0;
   max-width: 770px;
 }
 .eyebrow,
@@ -308,7 +309,11 @@ svg {
   height: auto;
 }
 .portrait {
-  max-width: 24%;
+  width: 24%;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: 50% 15%;
+  aspect-ratio: 4 / 5;
   border-radius: 4px;
 }
 footer {
@@ -369,7 +374,7 @@ footer {
     gap: 20px;
   }
   .portrait {
-    max-width: 120px;
+    width: 138px;
   }
   .feature {
     grid-template-columns: 1fr;
@@ -394,4 +399,11 @@ footer {
   .research h2 {
     font-size: 1.48rem;
   }
+}
+.talks article + article {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.talks h3 {
+  margin-top: 8px;
 }

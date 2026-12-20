@@ -1,21 +1,80 @@
 - en: Education
   ja: 学歴
-  entries: []
+  entries:
+    - period:
+        en: April 2022 – Present
+        ja: 2022年4月～現在
+      en: Mechanical Engineering, Graduate School of Engineering, Toyohashi University of Technology
+      ja: 豊橋技術科学大学 大学院工学研究科 機械工学専攻
+    - period:
+        en: April 2019 – March 2022
+        ja: 2019年4月～2022年3月
+      en: Mechanical Engineering, Faculty of Engineering, Toyohashi University of Technology
+      ja: 豊橋技術科学大学 工学部 機械工学課程
+    - period:
+        en: April 2014 – March 2019
+        ja: 2014年4月～2019年3月
+      en: Department of Mechanical Engineering, National Institute of Technology, Oita College
+      ja: 大分工業高等専門学校 機械工学科
+- en: Degree
+  ja: 学位
+  entries:
+    - period:
+        en: March 2024
+        ja: 2024年3月
+      en: Master of Engineering, Toyohashi University of Technology
+      ja: 修士(工学)（豊橋技術科学大学）
 - en: Professional Experience
   ja: 職歴
   entries: []
 - en: Research Experience
   ja: 研究歴
-  entries: []
+  entries:
+    - period:
+        en: April 2025 – Present
+        ja: 2025年4月～現在
+      en: Research Fellow (DC2), Japan Society for the Promotion of Science (JSPS)
+      ja: 独立行政法人日本学術振興会 特別研究員（DC2）
 - en: Awards
   ja: 受賞
-  entries: []
+  entries:
+    - period:
+        en: December 2025
+        ja: 2025年12月
+      en: "**SI2025 Outstanding Presentation Award**, Society of Instrument and Control Engineers (SICE)
+
+
+        IPMCセンサ物理モデルの解析解と電圧の緩和特性を特徴づける無次元パラメータ
+
+        "
+      ja: "**SI2025 優秀講演表彰**（計測自動制御学会）
+
+
+        「IPMCセンサ物理モデルの解析解と電圧の緩和特性を特徴づける無次元パラメータ」
+
+        "
 - en: Grants and Fellowships
   ja: 研究助成・フェローシップ
-  entries: []
+  entries:
+    - period:
+        en: April 2025 – March 2027
+        ja: 2025年4月～2027年3月
+      en: "JSPS KAKENHI, Grant-in-Aid for JSPS Fellows (25KJ1451)
+
+
+        Model-based design of a multifunctional polymer glove"
+      ja: "日本学術振興会 科学研究費助成事業 特別研究員奨励費（25KJ1451）
+
+
+        モデルベースド設計に基づくマルチファンクショナルポリマーグローブの開発"
 - en: Academic Activities
   ja: 学会活動
   entries: []
 - en: Teaching Experience
   ja: 教育歴
   entries: []
+- en: Professional Memberships
+  ja: 所属学協会
+  entries:
+    - en: "Japan Society of Mechanical Engineers (JSME)  \nIEEE  \nSociety of Instrument and Control Engineers (SICE)"
+      ja: "日本機械学会  \nIEEE  \n計測自動制御学会"

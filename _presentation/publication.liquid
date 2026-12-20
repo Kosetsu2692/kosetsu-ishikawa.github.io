@@ -11,7 +11,13 @@
   {%- unless forloop.last %}, {% endunless %}
 {% endfor %}
 <p>
-  <em>{{ entry.journal | default: entry.booktitle | default: entry.publisher | escape }}</em> {{ entry.year }}
+  <em>{{ entry.journal | default: entry.booktitle | default: entry.publisher | escape }}</em>
+  {% if entry.volume %}
+    {{ entry.volume -}}
+    {%- if entry.number %}({{ entry.number }}){% endif -%}
+  {%- endif %}
+  {% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}
+  ({{ entry.year }})
 </p>
 {% if entry.doi -%}
   <a href="https://doi.org/{{ entry.doi | escape }}">DOI {{ entry.doi | escape }}</a>
