@@ -1,0 +1,36 @@
+---
+---
+<h3>{{ entry.title | escape }}</h3>
+{% for person in entry.author_array %}
+  {% capture author %}{{ person.first }} {{ person.prefix }} {{ person.last }} {{ person.suffix }}{% endcapture %}
+  {% if site.scholar.last_name contains person.last and site.scholar.first_name contains person.first -%}
+    <strong>{{ author | strip | escape }}</strong>
+  {%- else -%}
+    {{- author | strip | escape -}}
+  {%- endif -%}
+  {%- unless forloop.last %}, {% endunless %}
+{% endfor %}
+<p>
+  <em>{{ entry.journal | default: entry.booktitle | default: entry.publisher | escape }}</em>
+  {% if entry.volume %}
+    {{ entry.volume -}}
+    {%- if entry.number %}({{ entry.number }}){% endif -%}
+  {%- endif %}
+  {% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}
+  ({{ entry.year }})
+</p>
+{% if entry.doi -%}
+  <a href="https://doi.org/{{ entry.doi | escape }}">DOI {{ entry.doi | escape }}</a>
+{%- endif %}
+{% if entry.url -%}
+  <a href="{{ entry.url | escape }}">
+    {%- if page.lang == 'ja' %}掲載先{% else %}Source{% endif -%}
+  </a>
+{%- endif %}
+{% if entry.pdf -%}
+  <a href="{{ entry.pdf | relative_url }}">PDF</a>
+{%- endif %}
+<details>
+  <summary>BibTeX</summary>
+  <pre>{{ entry.bibtex | escape }}</pre>
+</details>

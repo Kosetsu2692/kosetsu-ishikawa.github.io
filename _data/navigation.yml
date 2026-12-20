@@ -1,0 +1,8 @@
+home: { en: Home, ja: ホーム }
+research: { en: Research, ja: 研究 }
+publications: { en: Publications, ja: 研究業績 }
+projects: { en: Projects, ja: プロジェクト }
+cv: { en: CV, ja: 経歴 }
+news: { en: News, ja: お知らせ }
+resources: { en: Resources, ja: 公開資料 }
+contact: { en: Contact, ja: 連絡先 }
